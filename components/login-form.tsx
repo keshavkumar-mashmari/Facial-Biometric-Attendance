@@ -11,18 +11,16 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Logo } from "@/components/logo"
+import { useAuth } from "@/lib/authContext"
 
-interface LoginFormProps {
-  onLogin: (username: string) => void
-}
-
-export function LoginForm({ onLogin }: LoginFormProps) {
+export function LoginForm() {
+  const { login } = useAuth()
   const [username, setUsername] = useState("")
   const [password, setPassword] = useState("")
   const [error, setError] = useState("")
   const [isLoading, setIsLoading] = useState(false)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError("")
 
@@ -32,16 +30,13 @@ export function LoginForm({ onLogin }: LoginFormProps) {
     }
 
     setIsLoading(true)
-
-    // Simulated login — replace with real auth
-    setTimeout(() => {
-      if (password === "demo123") {
-        onLogin(username)
-      } else {
-        setError("Invalid credentials. Try password: demo123")
-        setIsLoading(false)
-      }
-    }, 800)
+    try {
+      await login(username.trim(), password)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Invalid credentials.")
+    } finally {
+      setIsLoading(false)
+    }
   }
 
   return (

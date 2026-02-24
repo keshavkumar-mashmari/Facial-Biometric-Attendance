@@ -3,8 +3,23 @@ __v0_runtime_loader.js
 __v0_devtools.tsx
 __v0_jsx-dev-runtime.ts
 
-# Common ignores
+# Dependencies
 node_modules/
+
+# Build output
+dist/
+build/
 .next/
-.env*.local
+
+# Environment (keep .env.example)
+.env
+.env.local
+.env.*.local
+
+# IDE / OS
 .DS_Store
+*.log
+.cache/
+
+# Optional: uncomment if you don't want large PDFs in repo
+# *.pdf

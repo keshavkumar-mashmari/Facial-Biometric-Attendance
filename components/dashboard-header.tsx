@@ -3,6 +3,7 @@ import { format } from "date-fns"
 import { LogOut } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Logo } from "@/components/logo"
+import { useAuth } from "@/lib/authContext"
 
 interface DashboardHeaderProps {
   username: string
@@ -10,7 +11,13 @@ interface DashboardHeaderProps {
 }
 
 export function DashboardHeader({ username, onLogout }: DashboardHeaderProps) {
+  const { logout } = useAuth()
   const [now, setNow] = useState(new Date())
+
+  const handleLogout = () => {
+    logout()
+    onLogout()
+  }
 
   useEffect(() => {
     const timer = setInterval(() => setNow(new Date()), 1000)
@@ -43,7 +50,7 @@ export function DashboardHeader({ username, onLogout }: DashboardHeaderProps) {
           <span className="text-sm font-medium text-foreground">{username}</span>
         </div>
 
-        <Button variant="ghost" size="icon-sm" onClick={onLogout} aria-label="Logout">
+        <Button variant="ghost" size="icon-sm" onClick={handleLogout} aria-label="Logout">
           <LogOut className="size-4" />
         </Button>
       </div>

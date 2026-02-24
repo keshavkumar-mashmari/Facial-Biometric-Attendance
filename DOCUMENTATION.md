@@ -7,15 +7,16 @@
 ## Table of Contents
 
 1. [Application Overview](#1-application-overview)
-2. [Tech Stack](#2-tech-stack)
-3. [Project Structure](#3-project-structure)
-4. [Getting Started](#4-getting-started)
-5. [Application Flow](#5-application-flow)
-6. [Component Documentation](#6-component-documentation)
-7. [Data Flow & Integration Points](#7-data-flow--integration-points)
-8. [Extending the Application](#8-extending-the-application)
-9. [UI Folder (components/ui)](#9-ui-folder-componentsui)
-10. [Development Roadmap – What to Do Next](#10-development-roadmap--what-to-do-next)
+2. [API Integration (Mashmari)](#2-api-integration-mashmari)
+3. [Tech Stack](#3-tech-stack)
+4. [Project Structure](#4-project-structure)
+5. [Getting Started](#5-getting-started)
+6. [Application Flow](#5-application-flow)
+7. [Component Documentation](#6-component-documentation)
+8. [Data Flow & Integration Points](#7-data-flow--integration-points)
+9. [Extending the Application](#8-extending-the-application)
+10. [UI Folder (components/ui)](#9-ui-folder-componentsui)
+11. [Development Roadmap](#10-development-roadmap)
 
 ---
 
@@ -38,7 +39,37 @@
 
 ---
 
-## 2. Tech Stack
+## 2. API Integration (Mashmari)
+
+The app integrates with the **Mashmari Attendance Monitoring API** for:
+
+- **Login** – `POST /auth/login` with AWS Cognito credentials
+- **Mark attendance** – `POST /mam/create` when a face is captured (match or no-match)
+- **Enroll student** – `POST /api/mamSchoolStudent/createStudentWithImage` (multipart)
+- **Schools** – `GET /api/mamschool/get` for school/class selection
+
+### Configuration
+
+Create `.env` from `.env.example` and set the API base URL:
+
+```
+VITE_API_URL=http://localhost:3000
+```
+
+### Flow
+
+1. **Login** – Uses Cognito; stores `idToken` for Bearer auth on protected routes.
+2. **School selection** – On dashboard load, fetches schools. Select one to record attendance.
+3. **Attendance** – On capture, calls `/mam/create` with `API_User_ID`, match result, timestamps, etc.
+4. **Enrollment** – Captures face image, uploads via `createStudentWithImage`, then adds descriptor to local roster for matching.
+
+### CORS
+
+The API must allow the frontend origin (e.g. `http://localhost:5173` for Vite dev).
+
+---
+
+## 3. Tech Stack
 
 | Layer        | Technology |
 |-------------|------------|

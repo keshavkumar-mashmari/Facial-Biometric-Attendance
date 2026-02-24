@@ -34,7 +34,7 @@ export function MatchResult({
               </p>
               <p className="text-sm text-muted-foreground">
                 {rosterCount === 0
-                  ? "No students enrolled. Go to Enroll Student to add faces."
+                  ? "No students in roster. Add students first, then use Add a Face for reference images."
                   : "Click \"Mark Attendance\" to capture and identify faces"}
               </p>
             </div>
